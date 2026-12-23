@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Position Size Example With Real Numbers | Miss Umi</title><meta name="description" content="A worked position size example step by step, with assumptions stated. Estimates only — run your own numbers, not financial advice.">
+<link rel="canonical" href="https://umisayang2080-oss.github.io/tools/position-size-example/"><style>:root{--bg:#07130d;--bg2:#0a1d12;--surface:#0f2819;--surface2:#12301f;--line:#28513a;--text:#f5f8f3;--muted:#c9d9cb;--accent:#8be3ae;--accent-dark:#0b2e1a;--gold:#e8c87a;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,#17452c 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#b7f2cb}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#1a1405;padding:10px 16px;font-weight:800;z-index:60}.skip:focus{left:12px;top:12px}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(7,19,13,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:.2px}.brand span{color:var(--accent)}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;font-weight:600}.site-nav a{color:var(--muted);text-decoration:none;padding:4px 2px}.site-nav a:hover,.site-nav a[aria-current="page"]{color:var(--accent)}
+main{max-width:880px;margin:0 auto;padding:40px 20px 130px}
+main.wide{max-width:1080px}
+.breadcrumb{font-size:14px;color:var(--muted);margin:0 0 26px}.breadcrumb a{color:var(--muted)}.breadcrumb a:hover{color:var(--accent)}
+.eyebrow{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.eyebrow a{text-decoration:none}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,5.4vw,46px);line-height:1.12;margin:0 0 16px;font-weight:700}
+h2{font-size:24px;line-height:1.25;margin:38px 0 12px}h3{font-size:19px;margin:26px 0 8px}
+p{margin:0 0 16px}.hero{padding:26px 0 8px}.hero p{font-size:19px;color:var(--muted);max-width:680px}
+.hero .kicker{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:22px 0}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:18px 0;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.grid .card{margin:0;display:flex;flex-direction:column}
+.card h2{margin:0 0 10px;font-size:20px}.card h2 a{color:var(--text);text-decoration:none}.card h2 a:hover{color:var(--accent)}
+.card p{color:var(--muted);margin:0}.card p a{font-weight:700}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark);background:var(--accent);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+.calc{padding:26px}.calc label{display:block;margin:0 0 16px;font-weight:700;font-size:15px;color:var(--muted)}
+.calc input{display:block;width:100%;margin-top:6px;font-size:19px;font-weight:600;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:#08170f;color:var(--text)}
+.calc input:focus{border-color:var(--accent);outline:3px solid rgba(232,200,122,.55);outline-offset:1px}
+.big{font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1.15;color:var(--accent);background:#08170f;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:18px 20px;margin:22px 0 10px}
+.card .big{color:var(--accent)}
+#detail{color:var(--muted);font-size:16px}
+button{font-size:16px;font-weight:800;padding:12px 20px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-dark);cursor:pointer;margin-top:8px}button:hover{background:#a9edc0}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}th{background:#08170f;color:var(--accent)}
+ul{padding-left:22px}li{margin:6px 0}
+small{color:var(--muted)}
+.site-footer{border-top:1px solid var(--line);background:#050f09}
+.footer-inner{max-width:1080px;margin:0 auto;padding:30px 20px 110px;color:var(--muted);font-size:15px}
+.footer-inner nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 16px}.footer-inner nav a{color:var(--muted)}
+.sticky{position:fixed;top:74px;right:14px;z-index:60;background:#f5c542;color:#07130d;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.45);border:2px solid #fff3c4}
+.sticky a{color:#07130d;text-decoration:none}
+@media(max-width:640px){body{font-size:16px}main{padding:28px 16px 140px}.header-inner{padding:12px 16px}.site-nav{font-size:14px;gap:4px 14px}.card,.calc{padding:18px}table{display:block;overflow-x:auto}.sticky{position:fixed;top:74px;right:14px;z-index:60;background:#f5c542;color:#07130d;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.45);border:2px solid #fff3c4}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Position Size Example With Real Numbers | Miss Umi", "url": "https://umisayang2080-oss.github.io/tools/position-size-example/", "author": {"@type": "Person", "name": "Miss Umi"}}</script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="brand" href="../../">Miss Umi <span>Systems</span></a><nav class="site-nav" aria-label="Topics"><a href="../../wealth-fire/">Wealth &amp; FIRE</a><a href="../../salary-career/">Salary &amp; Career</a><a href="../../debt/">Debt</a><a href="../../trader-risk/">Trader Risk</a><a href="../../agency-roi/">Agency ROI</a></nav></div></header><main id="main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> &gt; <a href="../../trader-risk/">Trader Risk</a> &gt; Position Size Example</nav>
+<p class="eyebrow"><a href="../../">Miss Umi tools</a></p><h1>Position Size Example</h1>
+
+<p>A worked example, assumptions stated up front. Suppose a <strong>$25,000 account</strong> risks <strong>0.5% per trade</strong>: that is $125 of planned risk. With an entry at $120 and a stop at $115, the distance is $5 per share:</p>
+<div class="card"><p class="big">$125 / $5 = 25 shares ($3,000 position)</p>
+<table><tr><th scope="col">Assumption</th><th scope="col">Value</th></tr>
+<tr><td>Account</td><td>$25,000</td></tr>
+<tr><td>Risk per trade</td><td>0.5% = $125</td></tr>
+<tr><td>Entry / stop</td><td>$120 / $115 (distance $5)</td></tr>
+<tr><td>Shares</td><td>25</td></tr>
+<tr><td>Position value</td><td>25 x $120 = $3,000</td></tr></table></div>
+<h2>Where the estimate can break</h2>
+<p>The $125 planned risk assumes the stop fills at $115. If price gaps straight to $110, the loss on 25 shares is 25 x $10 = $250 — 1% of the account, double the plan. Position sizing controls planned risk; it cannot cap gap risk. Rerun the division with your own account, risk percent, entry, and stop.</p>
+
+<div class="card"><p>Want the deeper version of this math? <a href="https://masfaz.gumroad.com/l/prop-firm-risk-calculator-app?utm_source=microsite&utm_medium=tool&utm_campaign=mas_position_size_example&utm_content=result_cta">Prop Firm Risk Calculator</a> on Gumroad.</p></div>
+<h2>Related tools</h2><ul><li><a href="../position-size-calculator/">Position Size Calculator</a></li><li><a href="../margin-breakeven-calculator/">Margin &amp; Break-Even Calculator</a></li><li><a href="../debt-payoff-timeline-example/">Debt Payoff Timeline Example</a></li><li><a href="../ltv-cac-calculator/">LTV:CAC Calculator</a></li></ul>
+<p>Browse the <a href="../../trader-risk/">Trader Risk</a> pillar or go back to the <a href="../../">Miss Umi tools hub</a>.</p>
+<div class="card"><p>All Miss Umi systems in one place: <a href="https://masfaz.gumroad.com/l/complete-all-access-empire-bundle?utm_source=microsite&utm_medium=tool&utm_campaign=mas_position_size_example&utm_content=closing_cta">Complete All-Access Empire Bundle</a> on Gumroad.</p></div>
+<p><small>Estimates only, for education. Not financial, tax, or trading advice. Assumptions are stated on this page — run your own numbers.</small></p><section class="card" aria-label="Locked pro metrics"><h2>Pro metrics preview</h2><p>🔒 Advanced scenario comparison, sensitivity table and export-ready summary are in the full kit.</p></section></main><footer class="site-footer"><div class="footer-inner"><strong>Miss Umi Systems</strong> — practical money math, no hype.<nav aria-label="Footer topics"><a href="../../wealth-fire/">Wealth &amp; FIRE</a><a href="../../salary-career/">Salary &amp; Career</a><a href="../../debt/">Debt</a><a href="../../trader-risk/">Trader Risk</a><a href="../../agency-roi/">Agency ROI</a></nav><p><small>Estimates only, for education. Not financial, tax, or trading advice. Run your own numbers.</small></p></div></footer>
+<div class="sticky" role="region" aria-label="Next step">CalcCraft calculator studio — <a href="https://masfaz.gumroad.com/l/ayytye?utm_source=microsite&utm_medium=tool&utm_campaign=mas_position_size_example&utm_content=sticky_bar">get it on Gumroad</a></div>
+</body></html>
